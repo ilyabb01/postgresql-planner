@@ -1,0 +1,81 @@
+{
+  "version": "PostgreSQL 17.12 (Debian 17.12-0+deb13u1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "schema": "bench_20261217_132812",
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "os": "Windows-11-10.0.26200-SP0",
+  "psycopg": "3.3.10",
+  "settings": {
+    "block_size": "8192",
+    "shared_buffers": "128MB",
+    "max_parallel_workers_per_gather": "0",
+    "hash_mem_multiplier": "2",
+    "jit_above_cost": "0",
+    "jit_inline_above_cost": "-1",
+    "jit_optimize_above_cost": "-1",
+    "seq_page_cost": "1",
+    "random_page_cost": "4",
+    "default_statistics_target": "100"
+  },
+  "counts_bytes": {
+    "buyers": [
+      50000,
+      2990080
+    ],
+    "orders": [
+      500000,
+      37126144
+    ],
+    "items": [
+      1000000,
+      78069760
+    ]
+  },
+  "configs": {
+    "1": [
+      "1MB",
+      "1MB",
+      "off"
+    ],
+    "2": [
+      "1MB",
+      "1MB",
+      "on"
+    ],
+    "3": [
+      "1MB",
+      "4GB",
+      "off"
+    ],
+    "4": [
+      "1MB",
+      "4GB",
+      "on"
+    ],
+    "5": [
+      "64MB",
+      "1MB",
+      "off"
+    ],
+    "6": [
+      "64MB",
+      "1MB",
+      "on"
+    ],
+    "7": [
+      "64MB",
+      "4GB",
+      "off"
+    ],
+    "8": [
+      "64MB",
+      "4GB",
+      "on"
+    ]
+  },
+  "queries": {
+    "1": "SELECT id, buyer_id, placed, amount FROM orders\nWHERE placed < DATE '2025-05-01' ORDER BY placed",
+    "2": "SELECT id, buyer_id, placed, amount FROM orders\nORDER BY amount DESC, id",
+    "3": "SELECT o.id, o.buyer_id, i.product FROM orders o\nJOIN items i ON i.order_id = o.id",
+    "4": "SELECT buyer_id, sum(amount) AS total FROM orders\nGROUP BY buyer_id"
+  }
+}

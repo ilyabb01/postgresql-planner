@@ -1,0 +1,9 @@
+*.png binary
+*.zip binary
+*.csv -text
+*.html linguist-generated=true
+*.py text eol=lf
+*.sql text eol=lf
+*.mp4 binary
+*.docx binary
+*.pdf binary

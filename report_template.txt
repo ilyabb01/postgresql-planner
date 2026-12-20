@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PostgreSQL | Сравнение планов запросов</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#112f40;--blue:#245581;--teal:#007363;--line:#d6e0e4;--muted:#495f6b;--fog:#f3f6f7;--orange:#ae501b}
+body{margin:0;color:var(--ink);background:var(--fog);font-family:'Segoe UI',Arial,sans-serif;font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums}
+header{background:#102e41;color:white;border-bottom:4px solid #49b7a3}
+.wrap{max-width:1150px;margin:0 auto;padding:0 24px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:60px}
+header .wrap{padding-top:7px;padding-bottom:7px}header b{font-size:17px} header span{font-size:14px;color:#bed3de}
+button,select{font:inherit;color:inherit;padding:9px 13px;border:1px solid #b5c6cf;background:white;border-radius:6px;cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #da8c22;outline-offset:3px}
+button:hover,select:hover{border-color:var(--teal);color:var(--teal)}
+header button{background:transparent;border-color:#7295a7;color:#fff;white-space:nowrap}header button:hover{background:#244759;border-color:white;color:white}
+h1,h2,p{margin:0}h1{font-size:clamp(25px,3vw,34px);line-height:1.13;letter-spacing:-.8px}h2{font-size:20px;letter-spacing:-.3px}p{color:var(--muted)}
+main{padding-top:24px!important;padding-bottom:34px!important}
+.head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-bottom:18px}
+.head p{margin-top:7px}.head small{color:var(--teal);font-weight:700}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+nav button{line-height:1.3;text-align:left;padding:13px 15px;font-weight:600;display:flex;align-items:center;gap:10px}
+nav button span{font-size:14px;opacity:.8}
+nav button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+section,.block{background:white;border:1px solid var(--line);border-radius:10px;margin-bottom:14px;padding:20px 22px}
+.controls{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:18px;margin:0 0 16px}
+label{color:var(--muted);font-size:13px;font-weight:600;display:block}
+select{display:block;width:100%;margin-top:5px;font-weight:600;color:var(--ink);font-size:15px}
+.description{font-size:14px;padding-top:12px;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+.grid>section{min-width:0}
+.barline{height:13px;background:#edf2f4;border-radius:3px;margin:6px 0 16px}
+.bar{height:100%;border-radius:3px}
+.flex{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.stat{font-weight:650;font-size:18px;white-space:nowrap}
+.diff{font-weight:700;color:var(--teal);font-size:23px;margin-top:12px;line-height:1.25}
+.small,small{font-size:13px;color:var(--muted)}
+#query{margin:6px 0 11px}#chart{margin-top:15px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:right;border-bottom:1px solid #e4ebee;padding:8px 7px;vertical-align:middle}
+th:first-child,td:first-child{text-align:left;padding-left:0}td:last-child,th:last-child{padding-right:0}
+th{font-size:13px;color:var(--muted);font-weight:600}
+#features td{max-width:130px;overflow-wrap:break-word}
+#features tr:first-child td:not(:first-child){font-size:13px;font-weight:600}
+#features td:first-child{width:37%}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.52;font-family:Consolas,'Courier New',monospace;font-size:14px;color:#18546a;background:#eff5f5;padding:12px 14px;margin:8px 0 0;border-radius:5px}
+#meaning{line-height:1.5;margin:6px 0 0;color:var(--ink)}
+.highlight{background:#ecf6f4;border-left:4px solid var(--teal);padding:11px 15px;margin-top:16px;border-radius:0 6px 6px 0}
+a{color:#14527c;text-decoration:underline;text-underline-offset:3px}
+summary{font-size:16px;cursor:pointer;font-weight:650;line-height:1.5}
+details{border-top:1px solid var(--line);padding:14px 0}
+.details{overflow:auto}#samples td,#samples th{white-space:nowrap}
+#samples td.pick{font-weight:750;background:#e1f3eb}
+#samples td.pick a{color:var(--teal)}
+#serieslist tr.chosen{background:#e8f4f3}
+#serieslist button{border:0;background:transparent;padding:0;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.actions{display:flex;gap:10px;justify-content:flex-end;align-items:center}
+dialog{max-width:min(660px,94vw);max-height:90vh;color:var(--ink);border:0;box-shadow:0 16px 70px #001c2e44;border-radius:12px;padding:25px}
+dialog::backdrop{background:#0b2233a8}li{margin:10px 0}dialog h2{margin-bottom:10px}
+footer{padding:9px 0;font-size:13px;color:var(--muted)}
+@media(max-width:850px){.grid{grid-template-columns:1fr;gap:0}.controls{grid-template-columns:1fr 1fr}.wrap{padding:0 14px}nav{grid-template-columns:1fr 1fr}.head{align-items:flex-start;flex-direction:column}header span{display:none}}
+@media(max-width:490px){.controls label{display:flex;flex-direction:column;justify-content:flex-end}body{font-size:14px}section,.block{padding:15px 12px}.wrap{padding:0 10px}.stat{font-size:16px}nav button{font-size:13px;gap:6px;padding:11px 8px}header button{font-size:13px;padding:8px}header b{font-size:15px}select{font-size:14px;padding:8px 4px}th,td{font-size:12px;padding:8px 3px}.controls{gap:9px}#features td:first-child{width:34%}#features tr:first-child td:not(:first-child){font-size:12px}.diff{font-size:19px}#serieslist td:first-child{min-width:85px}#serieslist button{font-size:12px}pre{font-size:12px}.barline{height:10px}}
+@media print{body{background:white}header{background:white;color:black}header button,nav button[aria-pressed=false],.actions{display:none}.grid{display:block}section{break-inside:avoid}*{print-color-adjust:exact}a{text-decoration:none}main{padding-top:5px!important}}
+
+#planView{width:850px;max-width:95vw;max-height:88vh;overflow:auto;padding:24px}
+#planView h2{margin:0}#pMeta{margin:6px 0 16px}
+#planView pre{max-height:38vh;overflow:auto;line-height:1.43;font-size:15px;tab-size:2;background:#102e41;color:#f1f8fa;margin:10px 0 0;}
+#planView mark{color:#082d40;background:#9be2d2;border-radius:3px;padding:1px 3px}
+#keyset{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+#keyset button{text-align:left;font-size:14px;background:#eff6f6;border:1px solid #d5e8e3;color:#255768}
+#keyset b{display:block;color:#112f40;font-size:21px}
+#verify{background:#145b5a;color:#fff;border-color:#145b5a;margin-right:auto}
+#verify:hover{background:#114b4b}
+#verified{font-weight:600}
+.actions{flex-wrap:wrap}
+@media(max-width:680px){#planView{padding:14px}#keyset{grid-template-columns:1fr}#keyset button{padding:6px 8px}#keyset b{float:right;font-size:14px}#planView pre{font-size:12px;max-height:29vh}#planView h2{font-size:16px}}
+@media(min-width:851px) and (max-height:880px){header .wrap{padding-top:2px;padding-bottom:2px;min-height:54px}.head p{display:none}.head{margin-bottom:13px}main{padding-top:14px!important}section{padding:14px 18px;margin-bottom:12px}nav{margin-bottom:12px}nav button{padding:10px 13px}.description{padding-top:8px}.controls{margin-bottom:10px}.barline{margin:4px 0 9px}.highlight{margin-top:11px;padding:9px 13px}#chart{margin-top:8px}#features td,#features th{padding-top:6px;padding-bottom:6px}.diff{margin-top:8px}#query{margin:4px 0 7px}}
+</style></head>
+<body>
+<header><div class="wrap top"><div><b>PostgreSQL 17.12</b> <span> &nbsp; / &nbsp; Планы запросов и время выполнения</span></div><button id="help">Как устроен опыт</button></div></header>
+<main class="wrap">
+<div class="head"><div><h1>Как настройки влияют на запросы</h1><p>Сравните два плана одного запроса. Меняется только один параметр.</p></div><small>Сохранённые измерения</small></div>
+<nav id="tabs" aria-label="Выберите класс запроса">
+<button data-q="1"><span>Q1</span>Заказы за период</button>
+<button data-q="2"><span>Q2</span>Сортировка</button>
+<button data-q="3"><span>Q3</span>Соединение</button>
+<button data-q="4"><span>Q4</span>Группировка</button>
+</nav>
+<section>
+<div class="controls">
+<label>Сравниваемый параметр<select id="factor"><option value="0">work_mem</option><option value="1">effective_cache_size</option><option value="2">JIT</option></select></label>
+<label id="fixed1"><span></span><select id="a"></select></label><label id="fixed2"><span></span><select id="b"></select></label>
+<label>Серия измерений<select id="series"></select></label>
+</div>
+<p class="description" id="definition"></p>
+</section>
+<div class="grid">
+<section aria-live="polite">
+<h2 id="heading"></h2>
+<p id="query" class="small"></p>
+<div id="chart"></div>
+<div class="highlight"><b id="verdict"></b><p id="meaning"></p></div>
+</section>
+<section>
+<h2>Что изменилось в плане</h2>
+<table id="features"></table>
+<p class="small" style="margin-top:10px">Приведён план запуска с медианным временем. Временные блоки указаны по верхнему узлу.</p>
+</section>
+</div>
+<section>
+<h2>Повторяется ли результат</h2><p class="small" style="margin:5px 0 10px">Выберите серию, чтобы посмотреть её план. Разница рассчитана относительно первого столбца времени.</p>
+<div class="details"><table id="serieslist"></table></div>
+</section>
+<section>
+<h2>Проверка по исходным данным</h2>
+<p class="small" style="margin:7px 0 10px">Каждое число открывает JSON с планом выполнения. Выделена медиана пяти запусков. Прогрев исключён.</p>
+<div class="details"><table id="samples"></table></div>
+<p id="files" class="small" style="margin:12px 0 15px"></p>
+<details open><summary>Какой SQL выполнил сервер</summary><pre id="sql"></pre></details>
+<details><summary>Как самостоятельно получить медиану</summary><p id="calc" style="margin:10px 0"></p></details>
+<div class="actions"><button id="verify">Сверить время с планами</button><button id="reset">Вернуть пример Q4</button><button onclick="window.print()">Печать</button></div>
+<div id="verified" class="highlight" role="status" hidden></div></section>
+<footer>PostgreSQL &nbsp; · &nbsp; EXPLAIN (ANALYZE, BUFFERS, SETTINGS, FORMAT JSON)</footer>
+</main>
+<dialog id="guide"><div class="flex"><h2>Методика эксперимента</h2><button id="close">Закрыть</button></div>
+<p>Интернет-магазин хранит 50 000 покупателей, 500 000 заказов и 1 000 000 позиций. В каждом примере меняйте один параметр, оставляя остальные два прежними.</p>
+<ol>
+<li><b>Q4. Сумма заказов по покупателям.</b> Начните с конфигураций 1 и 5. Посмотрите, сколько партий понадобилось для группировки, и сравните время. Переключите серию. См. с. 19, 20 и 23 курсовой.</li>
+<li><b>Q2. Сортировка по сумме.</b> При тех же 1 и 64 МБ сравните методы сортировки и временные блоки. Уменьшение числа записей не гарантирует, что запрос завершится быстрее. См. с. 19 и 25.</li>
+<li><b>Q1. Заказы за период.</b> Переключите оценку кеша. При прямом чтении по индексу строки уже идут по дате. Обратите внимание на исчезновение Sort. См. с. 18.</li>
+<li><b>Q3. Соединение.</b> Сравните JIT при 1 и 64 МБ. Для каждой настройки посмотрите все три серии. На рисунке 2 на с. 22 показано среднее по двум оценкам кеша, здесь видна каждая пара по отдельности.</li>
+</ol>
+<p>В основе отчёта файлы raw.csv. В каждой серии 32 пары «запрос - конфигурация». На пару приходится один прогрев и пять измерений. Планы встроены в страницу. Оригиналы находятся в plans.zip внутри каждой серии. Страница работает без подключения к сети и базе данных.</p>
+</dialog>
+<dialog id="planView" aria-labelledby="pTitle">
+<div class="flex"><h2 id="pTitle"></h2><button id="closePlan">Закрыть</button></div>
+<p id="pMeta"></p>
+<div id="keyset"></div>
+<div class="flex"><b>План EXPLAIN ANALYZE</b><a id="download" href="#">Скачать JSON</a></div>
+<pre id="pSource" tabindex="0"></pre>
+</dialog>
+<script>
+const data=__RECORDS__;
+const by=id=>document.getElementById(id);
+let query=4, levels=[0,0,0],fixed=[1,2];
+const names=['work_mem','effective_cache_size','JIT'],values=[['1 МБ','64 МБ'],['1 МБ','4 ГБ'],['Выкл.','Вкл.']];
+const defs=['work_mem задаёт базовый объём памяти для отдельной операции сортировки или хеширования. Проверяем, сколько данных пришлось записать во временные файлы.','effective_cache_size сообщает планировщику, какой объём данных может находиться в кеше. Изменение этой оценки само по себе память не выделяет.','JIT позволяет компилировать часть вычислений при выполнении запроса. В этом опыте порог снижен до нуля. Наличие функций проверяем по плану.'];
+const titles=['','Заказы за первые четыре месяца','Сортировка по сумме заказа','Соединение заказов и позиций','Сумма заказов по покупателям'];
+const seriesName=i=>({'bench_20261217_132812':'Серия 1','bench_20261217_132937':'Серия 2','bench_20261217_133011':'Контроль'})[data[i].folder]||('Серия '+(i+1));
+const fmt=(x,n=3)=>Number(x).toLocaleString('ru-RU',{minimumFractionDigits:n,maximumFractionDigits:n});
+const diff=(a,b)=>100*(b-a)/a;
+const shade=(a,b)=>b<a?'#007363':b>a?'#a64713':'#445d6a';
+const textdiff=(a,b)=> (b>a?'+':'')+fmt(diff(a,b),1)+' %';
+const label=(v,f)=>values[f][v];
+const series=by('series'),factor=by('factor');
+data.forEach((s,i)=>series.add(new Option(seriesName(i),i)));
+function setQuery(q){
+ query=q; levels=[0,0,0];factor.value=String([0,1,0,2,0][q]);
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.q===q)));
+ setup();
+}
+function setup(){
+ const f=+factor.value;
+ fixed=[0,1,2].filter(k=>k!==f);
+ ['a','b'].forEach((id,j)=>{
+  let k=fixed[j],select=by(id);
+  select.previousElementSibling.textContent=names[k];
+  select.replaceChildren(...values[k].map((n,t)=>new Option(n,t)));
+  select.value=String(levels[k]);
+ });
+ by('definition').textContent=defs[f];draw();
+}
+function draw(){
+ const f=+factor.value,idx=+series.value,src=data[idx];
+ const cfg=[0,1].map(side=>1+levels.reduce((sum,v,k)=>sum+(k===f?side:v)*[4,2,1][k],0));
+ const points=s=>cfg.map(c=>s.points[query+'_'+c]);
+ const pair=points(src),[r,t]=pair,x=r.mid,y=t.mid;
+ by('heading').textContent='Q'+query+'. '+titles[query];by('query').textContent='Медиана времени на сервере, мс · '+fmt(t.actual_rows,0)+' строк';
+ by('chart').innerHTML=pair.map((v,i)=>'<div class="flex"><span>№ '+cfg[i]+' · '+names[f]+' '+label(i,f)+'</span><span class="stat">'+fmt(v.mid)+' мс</span></div><div class="barline"><div class="bar" style="width:'+100*v.mid/Math.max(x,y)+'%;background:'+(i?'#148377':'#27537c')+'"></div></div>').join('')+'<div class="diff" style="color:'+shade(x,y)+'">'+(y===x?'Время совпало':'Время '+(y<x?'снизилось':'выросло')+' на '+fmt(Math.abs(diff(x,y)),1)+' %')+'</div><p class="small">Разница '+(y>x?'+':'')+fmt(y-x)+' мс относительно № '+cfg[0]+'</p>';
+ const head='<thead><tr><th>Показатель</th><th>№ '+cfg[0]+'</th><th>№ '+cfg[1]+'</th></tr></thead>';
+ const method=v=>v.sort||(v.batches?fmt(v.batches,0):'Нет Sort');
+ const desc=v=>v.nodes==='Hash Join/Seq Scan/Hash/Seq Scan'?'Hash Join<br>items + Hash(orders)':v.nodes.split('/').reverse().map(k=>k==='Aggregate'&&v.batches?'HashAggregate':k).join(' → ');
+ const metric=(title,fn)=>'<tr><td>'+title+'</td><td>'+fn(r)+'</td><td>'+fn(t)+'</td></tr>';
+ by('features').innerHTML=head+'<tbody>'+metric('Узлы плана',desc)+metric(query<3?'Сортировка':'Число партий',method)+metric('Записано временных блоков',v=>fmt(v.temp_written,0))+metric('Функции JIT',v=>fmt(v.jit_functions,0))+metric('Строк',v=>fmt(v.actual_rows,0))+'</tbody>';
+ by('verdict').textContent=['Рабочая память','Оценка кеша','Компиляция'][f];
+ let msg='';
+ if(f===2)msg=t.jit_functions?'Сервер зарегистрировал '+t.jit_functions+' функций JIT. Сравните время в других сериях. Сам факт компиляции не гарантирует ускорения.':'У включённого JIT нет зарегистрированных функций. Разницу времени нельзя приписать компиляции.';
+ else if(r.nodes!==t.nodes)msg='Вместо отбора по карте страниц и отдельной сортировки сервер использовал индекс по дате. Оба варианта вернули одинаковое число строк.';
+ else if(r.sort!==t.sort)msg='Внешняя сортировка сменилась быстрой сортировкой в памяти. Сопоставьте исчезновение временных записей с изменением времени.';
+ else if(r.batches!==t.batches)msg='Число партий уменьшилось с '+r.batches+' до '+t.batches+'. '+(t.temp_written?'Временные записи сохранились.':'Сервер обошёлся без временной записи.')+' Сравните изменение времени во всех сериях.';
+ else msg='Набор операций и число партий не изменились. Разброс пяти запусков ниже помогает оценить, насколько различаются времена.';
+ by('meaning').textContent=msg;
+ by('serieslist').innerHTML='<thead><tr><th>Серия</th><th>№ '+cfg[0]+', мс</th><th>№ '+cfg[1]+', мс</th><th>Изменение</th></tr></thead><tbody>'+data.map((d,i)=>{const [a,b]=points(d).map(v=>v.mid);return '<tr class="'+(idx===i?'chosen':'')+'"><td><button data-series="'+i+'">'+seriesName(i)+'</button></td><td>'+fmt(a)+'</td><td>'+fmt(b)+'</td><td style="font-weight:650;color:'+shade(a,b)+'">'+textdiff(a,b)+'</td></tr>'}).join('')+'</tbody>';
+ by('samples').innerHTML='<thead><tr><th>Настройки</th>'+[1,2,3,4,5].map(i=>'<th>Повтор '+i+'</th>').join('')+'<th>Медиана, мс</th></tr></thead><tbody>'+pair.map((v,k)=>'<tr><td>№ '+cfg[k]+'</td>'+v.times.map((n,j)=>'<td class="'+(n===v.mid?'pick':'')+'"><a href="#plan" data-plan="r'+(j+1)+'_q'+query+'_c'+cfg[k]+'.json">'+fmt(n)+'</a></td>').join('')+'<td><b>'+fmt(v.mid)+'</b></td></tr>').join('')+'</tbody>';
+ if(window.innerWidth<=540){
+  const grid=by('samples');
+  let all=Array.from(grid.rows).map(row=>Array.from(row.cells).map(c=>c.outerHTML));
+  grid.innerHTML='<tbody>'+all[0].map((cell,j)=>'<tr>'+all.map(row=>row[j]).join('')+'</tr>').join('')+'</tbody>';
+ }
+ by('files').innerHTML='Каталог '+src.folder+' &nbsp; · &nbsp; <a href="'+src.folder+'/raw.csv">Журнал CSV</a> &nbsp; · &nbsp; <a href="'+src.folder+'/summary.csv">Медианы CSV</a>';
+ by('sql').textContent=src.queries[query]+';';
+ by('calc').textContent='Для конфигурации № '+cfg[0]+' расположите пять значений по возрастанию. Получится ряд '+r.times.slice().sort((a,b)=>a-b).map(n=>fmt(n)).join(' / ')+'. Третье число '+fmt(x)+' мс стоит посередине. Изменение в процентах равно разнице второй и первой медиан, делённой на первую медиану и умноженной на 100.';
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>setQuery(+b.dataset.q));
+factor.onchange=setup;series.onchange=draw;
+['a','b'].forEach((id,j)=>by(id).onchange=e=>{levels[fixed[j]]=+e.target.value;draw()});
+by('serieslist').onclick=e=>{if(e.target.dataset.series!==undefined){series.value=e.target.dataset.series;draw()}};
+// Открываем исходный JSON выбранного запуска. Данные не отправляются в сеть.
+let downloadUrl;
+function showPlan(file){
+ const idx=+series.value,raw=data[idx].plans[file],plan=JSON.parse(raw),root=plan.Plan;
+ const dlg=by('planView'),src=by('pSource'),keyset=by('keyset');
+ by('pTitle').textContent=file;
+ by('pMeta').textContent=seriesName(idx)+'  /  '+by('heading').textContent+'  /  '+data[idx].folder;
+ if(downloadUrl)URL.revokeObjectURL(downloadUrl);
+ downloadUrl=URL.createObjectURL(new Blob([raw],{type:'application/json'}));
+ by('download').href=downloadUrl;by('download').download=file;
+ keyset.replaceChildren();
+ function seek(key){
+  const pos=raw.indexOf('"'+key+'":');
+  const end=raw.indexOf(String.fromCharCode(10),pos);
+  const mark=document.createElement('mark');
+  mark.textContent=raw.slice(pos,end<0?undefined:end);
+  src.replaceChildren(document.createTextNode(raw.slice(0,pos)),mark,document.createTextNode(end<0?'':raw.slice(end)));
+  src.scrollTop=mark.getBoundingClientRect().top-src.getBoundingClientRect().top+src.scrollTop-src.clientHeight/2;
+ }
+ const keys=[['Execution Time',fmt(plan['Execution Time'])+' мс'],['Actual Rows',fmt(root['Actual Rows'],0)],['Temp Written Blocks',fmt(root['Temp Written Blocks'],0)]];
+ if('HashAgg Batches' in root)keys[1]=['HashAgg Batches',root['HashAgg Batches']];
+ if('Sort Method' in root)keys[1]=['Sort Method',root['Sort Method']];
+ if(plan.JIT)keys[1]=['Functions',plan.JIT.Functions];
+ for(const [key,value] of keys){
+  const el=document.createElement('button'),v=document.createElement('b');
+  v.textContent=value;el.append(key,v);el.onclick=()=>seek(key);
+  el.title='Показать поле в JSON';keyset.append(el);
+ }
+ dlg.showModal();seek('Execution Time');
+}
+by('samples').onclick=e=>{const a=e.target.closest('a[data-plan]');if(a){e.preventDefault();showPlan(a.dataset.plan)}};
+by('closePlan').onclick=()=>by('planView').close();
+by('verify').onclick=()=>{
+ const status=by('verified');status.hidden=false;
+ let count=0,warm=0,med=0;
+ try{
+  for(const s of data)for(let q=1;q<=4;q++)for(let c=1;c<=8;c++){
+   const ref=s.points[q+'_'+c],values=[];
+   for(let j=0;j<=5;j++){
+    const file='r'+j+'_q'+q+'_c'+c+'.json',t=JSON.parse(s.plans[file])['Execution Time'];
+    if(!Number.isFinite(t))throw Error(file);
+    if(!j){warm++;continue}
+    if(t!==ref.times[j-1])throw Error(s.folder+'/'+file);
+    count++;values.push(t);
+   }
+   if(values.sort((x,y)=>x-y)[2]!==ref.mid)throw Error('Q'+q+', № '+c);
+   med++;
+  }
+  status.textContent='Проверено '+(count+warm)+' планов. Исключено прогревов: '+warm+'. Время совпало для всех '+count+' измерений. Медианы пересчитаны без расхождений ('+med+').';
+ }catch(e){status.textContent='Проверьте данные: '+e.message}
+ status.scrollIntoView({block:'nearest'});
+};
+by('help').onclick=()=>by('guide').showModal();by('close').onclick=()=>by('guide').close();
+by('reset').onclick=()=>{series.value='0';setQuery(4);window.scrollTo(0,0)};
+setQuery(4);
+matchMedia('(max-width:540px)').addEventListener('change',draw);
+</script>
+</body></html>

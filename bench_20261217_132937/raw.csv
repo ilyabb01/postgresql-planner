@@ -1,0 +1,193 @@
+﻿repeat,position,query,config,work_mem,effective_cache_size,jit,jit_functions,jit_ms,planning_ms,execution_ms,estimated_cost,estimated_rows,actual_rows,temp_read,temp_written,hits,reads,nodes,sort,batches,file
+0,1,3,6,64MB,1MB,on,11,3.19,0.193,256.697,31984.02,1000000,1000000,0,0,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,1,r0_q3_c6.json
+0,2,1,5,64MB,1MB,off,0,0,0.07,42.221,21419.03,165539,164387,0,0,2703,149,Sort/Bitmap Heap Scan/Bitmap Index Scan,quicksort,0,r0_q1_c5.json
+0,3,4,5,64MB,1MB,off,0,0,0.215,66.275,10697.42,49442,50000,0,0,2703,0,Aggregate/Seq Scan,,1,r0_q4_c5.json
+0,4,3,5,64MB,1MB,off,0,0,0.117,263.399,31984.02,1000000,1000000,0,0,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,1,r0_q3_c5.json
+0,5,2,2,1MB,1MB,on,0,0,0.062,131.033,73375.92,500000,500000,3185,3213,2703,0,Sort/Seq Scan,external merge,0,r0_q2_c2.json
+0,6,1,6,64MB,1MB,on,2,0.107,0.049,41.861,21419.03,165539,164387,0,0,2852,0,Sort/Bitmap Heap Scan/Bitmap Index Scan,quicksort,0,r0_q1_c6.json
+0,7,1,4,1MB,4GB,on,2,0.084,0.047,42.073,14308.94,165539,164387,0,0,164536,0,Index Scan,,0,r0_q1_c4.json
+0,8,2,4,1MB,4GB,on,0,0,0.036,140.342,73375.92,500000,500000,3185,3213,2703,0,Sort/Seq Scan,external merge,0,r0_q2_c4.json
+0,9,3,1,1MB,1MB,off,0,0,0.126,294.977,43706.02,1000000,1000000,4819,4819,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,16,r0_q3_c1.json
+0,10,2,1,1MB,1MB,off,0,0,0.161,126.63,73375.92,500000,500000,3185,3213,2703,0,Sort/Seq Scan,external merge,0,r0_q2_c1.json
+0,11,4,2,1MB,1MB,on,10,5.289,0.038,102.63,40228.67,49442,50000,1048,2162,2703,0,Aggregate/Seq Scan,,5,r0_q4_c2.json
+0,12,3,8,64MB,4GB,on,11,2.548,0.115,257.175,31984.02,1000000,1000000,0,0,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,1,r0_q3_c8.json
+0,13,4,8,64MB,4GB,on,6,2.139,0.04,65.602,10697.42,49442,50000,0,0,2703,0,Aggregate/Seq Scan,,1,r0_q4_c8.json
+0,14,1,8,64MB,4GB,on,2,0.086,0.048,43.906,14308.94,165539,164387,0,0,164536,0,Index Scan,,0,r0_q1_c8.json
+0,15,1,2,1MB,1MB,on,2,0.093,0.052,43.55,27082.03,165539,164387,1049,1058,2852,0,Sort/Bitmap Heap Scan/Bitmap Index Scan,external merge,0,r0_q1_c2.json
+0,16,1,3,1MB,4GB,off,0,0,0.048,44.438,14308.94,165539,164387,0,0,164536,0,Index Scan,,0,r0_q1_c3.json
+0,17,3,2,1MB,1MB,on,10,2.35,0.11,293.745,43706.02,1000000,1000000,4819,4819,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,16,r0_q3_c2.json
+0,18,3,3,1MB,4GB,off,0,0,0.115,289.286,43706.02,1000000,1000000,4819,4819,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,16,r0_q3_c3.json
+0,19,4,6,64MB,1MB,on,6,2.306,0.041,66.849,10697.42,49442,50000,0,0,2703,0,Aggregate/Seq Scan,,1,r0_q4_c6.json
+0,20,1,1,1MB,1MB,off,0,0,0.049,40.667,27082.03,165539,164387,1049,1058,2852,0,Sort/Bitmap Heap Scan/Bitmap Index Scan,external merge,0,r0_q1_c1.json
+0,21,2,8,64MB,4GB,on,0,0,0.036,146.187,56281.92,500000,500000,0,0,2703,0,Sort/Seq Scan,quicksort,0,r0_q2_c8.json
+0,22,4,7,64MB,4GB,off,0,0,0.043,66.677,10697.42,49442,50000,0,0,2703,0,Aggregate/Seq Scan,,1,r0_q4_c7.json
+0,23,2,5,64MB,1MB,off,0,0,0.037,143.135,56281.92,500000,500000,0,0,2703,0,Sort/Seq Scan,quicksort,0,r0_q2_c5.json
+0,24,1,7,64MB,4GB,off,0,0,0.05,44.158,14308.94,165539,164387,0,0,164536,0,Index Scan,,0,r0_q1_c7.json
+0,25,3,7,64MB,4GB,off,0,0,0.109,265.277,31984.02,1000000,1000000,0,0,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,1,r0_q3_c7.json
+0,26,4,1,1MB,1MB,off,0,0,0.042,94.938,40228.67,49442,50000,1048,2162,2703,0,Aggregate/Seq Scan,,5,r0_q4_c1.json
+0,27,2,7,64MB,4GB,off,0,0,0.038,140.399,56281.92,500000,500000,0,0,2703,0,Sort/Seq Scan,quicksort,0,r0_q2_c7.json
+0,28,2,6,64MB,1MB,on,0,0,0.039,162.703,56281.92,500000,500000,0,0,2703,0,Sort/Seq Scan,quicksort,0,r0_q2_c6.json
+0,29,4,3,1MB,4GB,off,0,0,0.043,97.165,40228.67,49442,50000,1048,2162,2703,0,Aggregate/Seq Scan,,5,r0_q4_c3.json
+0,30,2,3,1MB,4GB,off,0,0,0.038,136.414,73375.92,500000,500000,3185,3213,2703,0,Sort/Seq Scan,external merge,0,r0_q2_c3.json
+0,31,3,4,1MB,4GB,on,10,2.319,0.122,290.09,43706.02,1000000,1000000,4819,4819,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,16,r0_q3_c4.json
+0,32,4,4,1MB,4GB,on,10,4.566,0.041,98.023,40228.67,49442,50000,1048,2162,2703,0,Aggregate/Seq Scan,,5,r0_q4_c4.json
+1,1,1,7,64MB,4GB,off,0,0,0.047,47.414,14308.94,165539,164387,0,0,164536,0,Index Scan,,0,r1_q1_c7.json
+1,2,4,4,1MB,4GB,on,10,4.81,0.042,101.16,40228.67,49442,50000,1048,2162,2703,0,Aggregate/Seq Scan,,5,r1_q4_c4.json
+1,3,3,5,64MB,1MB,off,0,0,0.216,272.404,31984.02,1000000,1000000,0,0,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,1,r1_q3_c5.json
+1,4,4,8,64MB,4GB,on,6,2.407,0.041,67.468,10697.42,49442,50000,0,0,2703,0,Aggregate/Seq Scan,,1,r1_q4_c8.json
+1,5,4,1,1MB,1MB,off,0,0,0.043,96.756,40228.67,49442,50000,1048,2162,2703,0,Aggregate/Seq Scan,,5,r1_q4_c1.json
+1,6,1,8,64MB,4GB,on,2,0.099,0.048,43.123,14308.94,165539,164387,0,0,164536,0,Index Scan,,0,r1_q1_c8.json
+1,7,2,5,64MB,1MB,off,0,0,0.037,140.981,56281.92,500000,500000,0,0,2703,0,Sort/Seq Scan,quicksort,0,r1_q2_c5.json
+1,8,2,3,1MB,4GB,off,0,0,0.039,128.923,73375.92,500000,500000,3185,3213,2703,0,Sort/Seq Scan,external merge,0,r1_q2_c3.json
+1,9,3,1,1MB,1MB,off,0,0,0.117,289.558,43706.02,1000000,1000000,4819,4819,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,16,r1_q3_c1.json
+1,10,1,3,1MB,4GB,off,0,0,0.048,45.547,14308.94,165539,164387,0,0,164536,0,Index Scan,,0,r1_q1_c3.json
+1,11,3,4,1MB,4GB,on,10,2.361,0.119,283.82,43706.02,1000000,1000000,4819,4819,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,16,r1_q3_c4.json
+1,12,4,6,64MB,1MB,on,6,2.232,0.044,70.132,10697.42,49442,50000,0,0,2703,0,Aggregate/Seq Scan,,1,r1_q4_c6.json
+1,13,1,6,64MB,1MB,on,2,0.129,0.051,43.383,21419.03,165539,164387,0,0,2852,0,Sort/Bitmap Heap Scan/Bitmap Index Scan,quicksort,0,r1_q1_c6.json
+1,14,2,1,1MB,1MB,off,0,0,0.038,131.788,73375.92,500000,500000,3185,3213,2703,0,Sort/Seq Scan,external merge,0,r1_q2_c1.json
+1,15,2,6,64MB,1MB,on,0,0,0.042,156.404,56281.92,500000,500000,0,0,2703,0,Sort/Seq Scan,quicksort,0,r1_q2_c6.json
+1,16,3,7,64MB,4GB,off,0,0,0.116,271.94,31984.02,1000000,1000000,0,0,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,1,r1_q3_c7.json
+1,17,2,8,64MB,4GB,on,0,0,0.037,143.336,56281.92,500000,500000,0,0,2703,0,Sort/Seq Scan,quicksort,0,r1_q2_c8.json
+1,18,3,8,64MB,4GB,on,11,2.804,0.116,261.125,31984.02,1000000,1000000,0,0,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,1,r1_q3_c8.json
+1,19,3,6,64MB,1MB,on,11,2.799,0.115,251.534,31984.02,1000000,1000000,0,0,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,1,r1_q3_c6.json
+1,20,4,5,64MB,1MB,off,0,0,0.042,66.738,10697.42,49442,50000,0,0,2703,0,Aggregate/Seq Scan,,1,r1_q4_c5.json
+1,21,1,5,64MB,1MB,off,0,0,0.052,40.271,21419.03,165539,164387,0,0,2852,0,Sort/Bitmap Heap Scan/Bitmap Index Scan,quicksort,0,r1_q1_c5.json
+1,22,4,7,64MB,4GB,off,0,0,0.041,70.311,10697.42,49442,50000,0,0,2703,0,Aggregate/Seq Scan,,1,r1_q4_c7.json
+1,23,3,2,1MB,1MB,on,10,2.483,0.117,291.625,43706.02,1000000,1000000,4819,4819,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,16,r1_q3_c2.json
+1,24,2,4,1MB,4GB,on,0,0,0.037,127.466,73375.92,500000,500000,3185,3213,2703,0,Sort/Seq Scan,external merge,0,r1_q2_c4.json
+1,25,2,7,64MB,4GB,off,0,0,0.041,140.657,56281.92,500000,500000,0,0,2703,0,Sort/Seq Scan,quicksort,0,r1_q2_c7.json
+1,26,4,3,1MB,4GB,off,0,0,0.041,96.197,40228.67,49442,50000,1048,2162,2703,0,Aggregate/Seq Scan,,5,r1_q4_c3.json
+1,27,2,2,1MB,1MB,on,0,0,0.039,134.514,73375.92,500000,500000,3185,3213,2703,0,Sort/Seq Scan,external merge,0,r1_q2_c2.json
+1,28,1,2,1MB,1MB,on,2,0.101,0.053,41.839,27082.03,165539,164387,1049,1058,2852,0,Sort/Bitmap Heap Scan/Bitmap Index Scan,external merge,0,r1_q1_c2.json
+1,29,4,2,1MB,1MB,on,10,4.883,0.041,105.972,40228.67,49442,50000,1048,2162,2703,0,Aggregate/Seq Scan,,5,r1_q4_c2.json
+1,30,1,4,1MB,4GB,on,2,0.076,0.047,53.896,14308.94,165539,164387,0,0,164536,0,Index Scan,,0,r1_q1_c4.json
+1,31,1,1,1MB,1MB,off,0,0,0.058,42.96,27082.03,165539,164387,1049,1058,2852,0,Sort/Bitmap Heap Scan/Bitmap Index Scan,external merge,0,r1_q1_c1.json
+1,32,3,3,1MB,4GB,off,0,0,0.12,300.715,43706.02,1000000,1000000,4819,4819,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,16,r1_q3_c3.json
+2,1,4,3,1MB,4GB,off,0,0,0.042,98.436,40228.67,49442,50000,1048,2162,2703,0,Aggregate/Seq Scan,,5,r2_q4_c3.json
+2,2,1,3,1MB,4GB,off,0,0,0.05,44.239,14308.94,165539,164387,0,0,164536,0,Index Scan,,0,r2_q1_c3.json
+2,3,4,4,1MB,4GB,on,10,4.681,0.044,100.061,40228.67,49442,50000,1048,2162,2703,0,Aggregate/Seq Scan,,5,r2_q4_c4.json
+2,4,3,5,64MB,1MB,off,0,0,0.111,268.983,31984.02,1000000,1000000,0,0,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,1,r2_q3_c5.json
+2,5,1,2,1MB,1MB,on,2,0.097,0.05,41.89,27082.03,165539,164387,1049,1058,2852,0,Sort/Bitmap Heap Scan/Bitmap Index Scan,external merge,0,r2_q1_c2.json
+2,6,1,6,64MB,1MB,on,2,0.091,0.046,41.033,21419.03,165539,164387,0,0,2852,0,Sort/Bitmap Heap Scan/Bitmap Index Scan,quicksort,0,r2_q1_c6.json
+2,7,2,4,1MB,4GB,on,0,0,0.035,127.799,73375.92,500000,500000,3185,3213,2703,0,Sort/Seq Scan,external merge,0,r2_q2_c4.json
+2,8,1,5,64MB,1MB,off,0,0,0.048,41.985,21419.03,165539,164387,0,0,2852,0,Sort/Bitmap Heap Scan/Bitmap Index Scan,quicksort,0,r2_q1_c5.json
+2,9,2,1,1MB,1MB,off,0,0,0.037,126.891,73375.92,500000,500000,3185,3213,2703,0,Sort/Seq Scan,external merge,0,r2_q2_c1.json
+2,10,2,3,1MB,4GB,off,0,0,0.042,127.284,73375.92,500000,500000,3185,3213,2703,0,Sort/Seq Scan,external merge,0,r2_q2_c3.json
+2,11,1,7,64MB,4GB,off,0,0,0.047,44.856,14308.94,165539,164387,0,0,164536,0,Index Scan,,0,r2_q1_c7.json
+2,12,4,8,64MB,4GB,on,6,2.257,0.133,67.519,10697.42,49442,50000,0,0,2703,0,Aggregate/Seq Scan,,1,r2_q4_c8.json
+2,13,2,6,64MB,1MB,on,0,0,0.047,143.829,56281.92,500000,500000,0,0,2703,0,Sort/Seq Scan,quicksort,0,r2_q2_c6.json
+2,14,4,2,1MB,1MB,on,10,4.644,0.04,97.28,40228.67,49442,50000,1048,2162,2703,0,Aggregate/Seq Scan,,5,r2_q4_c2.json
+2,15,4,7,64MB,4GB,off,0,0,0.04,70.978,10697.42,49442,50000,0,0,2703,0,Aggregate/Seq Scan,,1,r2_q4_c7.json
+2,16,3,7,64MB,4GB,off,0,0,0.127,271.251,31984.02,1000000,1000000,0,0,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,1,r2_q3_c7.json
+2,17,3,3,1MB,4GB,off,0,0,0.114,310.025,43706.02,1000000,1000000,4819,4819,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,16,r2_q3_c3.json
+2,18,2,5,64MB,1MB,off,0,0,0.038,141.257,56281.92,500000,500000,0,0,2703,0,Sort/Seq Scan,quicksort,0,r2_q2_c5.json
+2,19,4,6,64MB,1MB,on,6,2.471,0.04,67.791,10697.42,49442,50000,0,0,2703,0,Aggregate/Seq Scan,,1,r2_q4_c6.json
+2,20,1,1,1MB,1MB,off,0,0,0.052,41.924,27082.03,165539,164387,1049,1058,2852,0,Sort/Bitmap Heap Scan/Bitmap Index Scan,external merge,0,r2_q1_c1.json
+2,21,1,4,1MB,4GB,on,2,0.111,0.049,47.268,14308.94,165539,164387,0,0,164536,0,Index Scan,,0,r2_q1_c4.json
+2,22,2,2,1MB,1MB,on,0,0,0.037,128.746,73375.92,500000,500000,3185,3213,2703,0,Sort/Seq Scan,external merge,0,r2_q2_c2.json
+2,23,2,7,64MB,4GB,off,0,0,0.038,143.554,56281.92,500000,500000,0,0,2703,0,Sort/Seq Scan,quicksort,0,r2_q2_c7.json
+2,24,3,8,64MB,4GB,on,11,2.771,0.122,259.23,31984.02,1000000,1000000,0,0,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,1,r2_q3_c8.json
+2,25,4,1,1MB,1MB,off,0,0,0.041,95.461,40228.67,49442,50000,1048,2162,2703,0,Aggregate/Seq Scan,,5,r2_q4_c1.json
+2,26,1,8,64MB,4GB,on,2,0.097,0.048,45.835,14308.94,165539,164387,0,0,164536,0,Index Scan,,0,r2_q1_c8.json
+2,27,3,1,1MB,1MB,off,0,0,0.11,289.104,43706.02,1000000,1000000,4819,4819,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,16,r2_q3_c1.json
+2,28,4,5,64MB,1MB,off,0,0,0.04,66.394,10697.42,49442,50000,0,0,2703,0,Aggregate/Seq Scan,,1,r2_q4_c5.json
+2,29,2,8,64MB,4GB,on,0,0,0.038,140.152,56281.92,500000,500000,0,0,2703,0,Sort/Seq Scan,quicksort,0,r2_q2_c8.json
+2,30,3,6,64MB,1MB,on,11,2.813,0.115,269.788,31984.02,1000000,1000000,0,0,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,1,r2_q3_c6.json
+2,31,3,4,1MB,4GB,on,10,2.349,0.117,287.128,43706.02,1000000,1000000,4819,4819,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,16,r2_q3_c4.json
+2,32,3,2,1MB,1MB,on,10,2.187,0.113,280.258,43706.02,1000000,1000000,4819,4819,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,16,r2_q3_c2.json
+3,1,3,7,64MB,4GB,off,0,0,0.115,270.146,31984.02,1000000,1000000,0,0,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,1,r3_q3_c7.json
+3,2,1,7,64MB,4GB,off,0,0,0.049,42.978,14308.94,165539,164387,0,0,164536,0,Index Scan,,0,r3_q1_c7.json
+3,3,3,8,64MB,4GB,on,11,2.824,0.111,252.474,31984.02,1000000,1000000,0,0,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,1,r3_q3_c8.json
+3,4,1,6,64MB,1MB,on,2,0.097,0.051,44.028,21419.03,165539,164387,0,0,2852,0,Sort/Bitmap Heap Scan/Bitmap Index Scan,quicksort,0,r3_q1_c6.json
+3,5,4,1,1MB,1MB,off,0,0,0.045,103.067,40228.67,49442,50000,1048,2162,2703,0,Aggregate/Seq Scan,,5,r3_q4_c1.json
+3,6,3,1,1MB,1MB,off,0,0,0.127,288.298,43706.02,1000000,1000000,4819,4819,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,16,r3_q3_c1.json
+3,7,1,2,1MB,1MB,on,2,0.1,0.052,42.043,27082.03,165539,164387,1049,1058,2852,0,Sort/Bitmap Heap Scan/Bitmap Index Scan,external merge,0,r3_q1_c2.json
+3,8,3,6,64MB,1MB,on,11,2.978,0.123,314.525,31984.02,1000000,1000000,0,0,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,1,r3_q3_c6.json
+3,9,4,3,1MB,4GB,off,0,0,0.045,104.13,40228.67,49442,50000,1048,2162,2703,0,Aggregate/Seq Scan,,5,r3_q4_c3.json
+3,10,4,2,1MB,1MB,on,10,4.664,0.04,100.555,40228.67,49442,50000,1048,2162,2703,0,Aggregate/Seq Scan,,5,r3_q4_c2.json
+3,11,4,5,64MB,1MB,off,0,0,0.042,71.726,10697.42,49442,50000,0,0,2703,0,Aggregate/Seq Scan,,1,r3_q4_c5.json
+3,12,2,6,64MB,1MB,on,0,0,0.04,142.682,56281.92,500000,500000,0,0,2703,0,Sort/Seq Scan,quicksort,0,r3_q2_c6.json
+3,13,1,1,1MB,1MB,off,0,0,0.048,40.826,27082.03,165539,164387,1049,1058,2852,0,Sort/Bitmap Heap Scan/Bitmap Index Scan,external merge,0,r3_q1_c1.json
+3,14,1,4,1MB,4GB,on,2,0.097,0.045,45.747,14308.94,165539,164387,0,0,164536,0,Index Scan,,0,r3_q1_c4.json
+3,15,2,2,1MB,1MB,on,0,0,0.037,127.67,73375.92,500000,500000,3185,3213,2703,0,Sort/Seq Scan,external merge,0,r3_q2_c2.json
+3,16,2,1,1MB,1MB,off,0,0,0.039,128.724,73375.92,500000,500000,3185,3213,2703,0,Sort/Seq Scan,external merge,0,r3_q2_c1.json
+3,17,3,3,1MB,4GB,off,0,0,0.12,295.047,43706.02,1000000,1000000,4819,4819,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,16,r3_q3_c3.json
+3,18,2,7,64MB,4GB,off,0,0,0.041,151.458,56281.92,500000,500000,0,0,2703,0,Sort/Seq Scan,quicksort,0,r3_q2_c7.json
+3,19,2,4,1MB,4GB,on,0,0,0.038,131.165,73375.92,500000,500000,3185,3213,2703,0,Sort/Seq Scan,external merge,0,r3_q2_c4.json
+3,20,2,3,1MB,4GB,off,0,0,0.037,127.721,73375.92,500000,500000,3185,3213,2703,0,Sort/Seq Scan,external merge,0,r3_q2_c3.json
+3,21,4,4,1MB,4GB,on,10,4.901,0.04,99.165,40228.67,49442,50000,1048,2162,2703,0,Aggregate/Seq Scan,,5,r3_q4_c4.json
+3,22,3,5,64MB,1MB,off,0,0,0.111,272.756,31984.02,1000000,1000000,0,0,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,1,r3_q3_c5.json
+3,23,2,8,64MB,4GB,on,0,0,0.039,146.492,56281.92,500000,500000,0,0,2703,0,Sort/Seq Scan,quicksort,0,r3_q2_c8.json
+3,24,1,5,64MB,1MB,off,0,0,0.049,46.221,21419.03,165539,164387,0,0,2852,0,Sort/Bitmap Heap Scan/Bitmap Index Scan,quicksort,0,r3_q1_c5.json
+3,25,4,7,64MB,4GB,off,0,0,0.04,78.799,10697.42,49442,50000,0,0,2703,0,Aggregate/Seq Scan,,1,r3_q4_c7.json
+3,26,4,8,64MB,4GB,on,6,2.463,0.04,67.206,10697.42,49442,50000,0,0,2703,0,Aggregate/Seq Scan,,1,r3_q4_c8.json
+3,27,1,8,64MB,4GB,on,2,0.096,0.048,47.164,14308.94,165539,164387,0,0,164536,0,Index Scan,,0,r3_q1_c8.json
+3,28,1,3,1MB,4GB,off,0,0,0.047,44.644,14308.94,165539,164387,0,0,164536,0,Index Scan,,0,r3_q1_c3.json
+3,29,2,5,64MB,1MB,off,0,0,0.043,144.648,56281.92,500000,500000,0,0,2703,0,Sort/Seq Scan,quicksort,0,r3_q2_c5.json
+3,30,3,2,1MB,1MB,on,10,2.338,0.12,289.556,43706.02,1000000,1000000,4819,4819,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,16,r3_q3_c2.json
+3,31,3,4,1MB,4GB,on,10,2.327,0.115,287.587,43706.02,1000000,1000000,4819,4819,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,16,r3_q3_c4.json
+3,32,4,6,64MB,1MB,on,6,2.272,0.039,66.647,10697.42,49442,50000,0,0,2703,0,Aggregate/Seq Scan,,1,r3_q4_c6.json
+4,1,4,1,1MB,1MB,off,0,0,0.069,98.692,40228.67,49442,50000,1048,2162,2703,0,Aggregate/Seq Scan,,5,r4_q4_c1.json
+4,2,3,2,1MB,1MB,on,10,2.244,0.115,284.181,43706.02,1000000,1000000,4819,4819,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,16,r4_q3_c2.json
+4,3,1,5,64MB,1MB,off,0,0,0.049,43.093,21419.03,165539,164387,0,0,2852,0,Sort/Bitmap Heap Scan/Bitmap Index Scan,quicksort,0,r4_q1_c5.json
+4,4,1,4,1MB,4GB,on,2,0.119,0.054,45.369,14308.94,165539,164387,0,0,164536,0,Index Scan,,0,r4_q1_c4.json
+4,5,1,8,64MB,4GB,on,2,0.098,0.048,43.769,14308.94,165539,164387,0,0,164536,0,Index Scan,,0,r4_q1_c8.json
+4,6,2,1,1MB,1MB,off,0,0,0.036,126.017,73375.92,500000,500000,3185,3213,2703,0,Sort/Seq Scan,external merge,0,r4_q2_c1.json
+4,7,1,3,1MB,4GB,off,0,0,0.049,45.657,14308.94,165539,164387,0,0,164536,0,Index Scan,,0,r4_q1_c3.json
+4,8,3,8,64MB,4GB,on,11,2.767,0.112,286.635,31984.02,1000000,1000000,0,0,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,1,r4_q3_c8.json
+4,9,2,2,1MB,1MB,on,0,0,0.038,128.678,73375.92,500000,500000,3185,3213,2703,0,Sort/Seq Scan,external merge,0,r4_q2_c2.json
+4,10,3,5,64MB,1MB,off,0,0,0.119,287.13,31984.02,1000000,1000000,0,0,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,1,r4_q3_c5.json
+4,11,4,5,64MB,1MB,off,0,0,0.089,66.132,10697.42,49442,50000,0,0,2703,0,Aggregate/Seq Scan,,1,r4_q4_c5.json
+4,12,1,2,1MB,1MB,on,2,0.117,0.057,42.243,27082.03,165539,164387,1049,1058,2852,0,Sort/Bitmap Heap Scan/Bitmap Index Scan,external merge,0,r4_q1_c2.json
+4,13,1,6,64MB,1MB,on,2,0.089,0.047,45.605,21419.03,165539,164387,0,0,2852,0,Sort/Bitmap Heap Scan/Bitmap Index Scan,quicksort,0,r4_q1_c6.json
+4,14,2,7,64MB,4GB,off,0,0,0.04,166.092,56281.92,500000,500000,0,0,2703,0,Sort/Seq Scan,quicksort,0,r4_q2_c7.json
+4,15,2,8,64MB,4GB,on,0,0,0.037,157.054,56281.92,500000,500000,0,0,2703,0,Sort/Seq Scan,quicksort,0,r4_q2_c8.json
+4,16,4,6,64MB,1MB,on,6,2.27,0.043,68.833,10697.42,49442,50000,0,0,2703,0,Aggregate/Seq Scan,,1,r4_q4_c6.json
+4,17,2,3,1MB,4GB,off,0,0,0.042,134.57,73375.92,500000,500000,3185,3213,2703,0,Sort/Seq Scan,external merge,0,r4_q2_c3.json
+4,18,4,2,1MB,1MB,on,10,5.785,0.072,108.466,40228.67,49442,50000,1048,2162,2703,0,Aggregate/Seq Scan,,5,r4_q4_c2.json
+4,19,3,4,1MB,4GB,on,10,2.384,0.125,291.868,43706.02,1000000,1000000,4819,4819,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,16,r4_q3_c4.json
+4,20,1,1,1MB,1MB,off,0,0,0.052,42.387,27082.03,165539,164387,1049,1058,2852,0,Sort/Bitmap Heap Scan/Bitmap Index Scan,external merge,0,r4_q1_c1.json
+4,21,4,4,1MB,4GB,on,10,4.872,0.042,103.353,40228.67,49442,50000,1048,2162,2703,0,Aggregate/Seq Scan,,5,r4_q4_c4.json
+4,22,3,3,1MB,4GB,off,0,0,0.125,295.796,43706.02,1000000,1000000,4819,4819,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,16,r4_q3_c3.json
+4,23,3,7,64MB,4GB,off,0,0,0.146,270.844,31984.02,1000000,1000000,0,0,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,1,r4_q3_c7.json
+4,24,3,1,1MB,1MB,off,0,0,0.115,298.756,43706.02,1000000,1000000,4819,4819,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,16,r4_q3_c1.json
+4,25,2,4,1MB,4GB,on,0,0,0.037,141.781,73375.92,500000,500000,3185,3213,2703,0,Sort/Seq Scan,external merge,0,r4_q2_c4.json
+4,26,4,7,64MB,4GB,off,0,0,0.041,66.954,10697.42,49442,50000,0,0,2703,0,Aggregate/Seq Scan,,1,r4_q4_c7.json
+4,27,2,5,64MB,1MB,off,0,0,0.036,146.462,56281.92,500000,500000,0,0,2703,0,Sort/Seq Scan,quicksort,0,r4_q2_c5.json
+4,28,3,6,64MB,1MB,on,11,2.955,0.121,270.926,31984.02,1000000,1000000,0,0,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,1,r4_q3_c6.json
+4,29,4,3,1MB,4GB,off,0,0,0.043,96.335,40228.67,49442,50000,1048,2162,2703,0,Aggregate/Seq Scan,,5,r4_q4_c3.json
+4,30,2,6,64MB,1MB,on,0,0,0.037,142.577,56281.92,500000,500000,0,0,2703,0,Sort/Seq Scan,quicksort,0,r4_q2_c6.json
+4,31,4,8,64MB,4GB,on,6,2.433,0.043,69.372,10697.42,49442,50000,0,0,2703,0,Aggregate/Seq Scan,,1,r4_q4_c8.json
+4,32,1,7,64MB,4GB,off,0,0,0.049,43.61,14308.94,165539,164387,0,0,164536,0,Index Scan,,0,r4_q1_c7.json
+5,1,4,6,64MB,1MB,on,6,2.29,0.039,80.937,10697.42,49442,50000,0,0,2703,0,Aggregate/Seq Scan,,1,r5_q4_c6.json
+5,2,4,1,1MB,1MB,off,0,0,0.042,95.605,40228.67,49442,50000,1048,2162,2703,0,Aggregate/Seq Scan,,5,r5_q4_c1.json
+5,3,2,4,1MB,4GB,on,0,0,0.04,128.632,73375.92,500000,500000,3185,3213,2703,0,Sort/Seq Scan,external merge,0,r5_q2_c4.json
+5,4,2,7,64MB,4GB,off,0,0,0.038,146.631,56281.92,500000,500000,0,0,2703,0,Sort/Seq Scan,quicksort,0,r5_q2_c7.json
+5,5,3,4,1MB,4GB,on,10,2.216,0.118,285.372,43706.02,1000000,1000000,4819,4819,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,16,r5_q3_c4.json
+5,6,4,5,64MB,1MB,off,0,0,0.041,66.269,10697.42,49442,50000,0,0,2703,0,Aggregate/Seq Scan,,1,r5_q4_c5.json
+5,7,2,2,1MB,1MB,on,0,0,0.037,132.195,73375.92,500000,500000,3185,3213,2703,0,Sort/Seq Scan,external merge,0,r5_q2_c2.json
+5,8,3,5,64MB,1MB,off,0,0,0.115,271.14,31984.02,1000000,1000000,0,0,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,1,r5_q3_c5.json
+5,9,1,7,64MB,4GB,off,0,0,0.048,43.051,14308.94,165539,164387,0,0,164536,0,Index Scan,,0,r5_q1_c7.json
+5,10,3,1,1MB,1MB,off,0,0,0.11,297.809,43706.02,1000000,1000000,4819,4819,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,16,r5_q3_c1.json
+5,11,1,8,64MB,4GB,on,2,0.097,0.048,45.355,14308.94,165539,164387,0,0,164536,0,Index Scan,,0,r5_q1_c8.json
+5,12,3,7,64MB,4GB,off,0,0,0.117,271.633,31984.02,1000000,1000000,0,0,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,1,r5_q3_c7.json
+5,13,1,5,64MB,1MB,off,0,0,0.049,42.979,21419.03,165539,164387,0,0,2852,0,Sort/Bitmap Heap Scan/Bitmap Index Scan,quicksort,0,r5_q1_c5.json
+5,14,4,2,1MB,1MB,on,10,4.503,0.045,101.726,40228.67,49442,50000,1048,2162,2703,0,Aggregate/Seq Scan,,5,r5_q4_c2.json
+5,15,3,6,64MB,1MB,on,11,2.56,0.117,265.271,31984.02,1000000,1000000,0,0,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,1,r5_q3_c6.json
+5,16,2,3,1MB,4GB,off,0,0,0.038,127.845,73375.92,500000,500000,3185,3213,2703,0,Sort/Seq Scan,external merge,0,r5_q2_c3.json
+5,17,1,2,1MB,1MB,on,2,0.1,0.048,41.133,27082.03,165539,164387,1049,1058,2852,0,Sort/Bitmap Heap Scan/Bitmap Index Scan,external merge,0,r5_q1_c2.json
+5,18,1,4,1MB,4GB,on,2,0.119,0.049,45.952,14308.94,165539,164387,0,0,164536,0,Index Scan,,0,r5_q1_c4.json
+5,19,2,6,64MB,1MB,on,0,0,0.04,141.953,56281.92,500000,500000,0,0,2703,0,Sort/Seq Scan,quicksort,0,r5_q2_c6.json
+5,20,4,3,1MB,4GB,off,0,0,0.044,97.774,40228.67,49442,50000,1048,2162,2703,0,Aggregate/Seq Scan,,5,r5_q4_c3.json
+5,21,3,3,1MB,4GB,off,0,0,0.119,304.683,43706.02,1000000,1000000,4819,4819,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,16,r5_q3_c3.json
+5,22,3,8,64MB,4GB,on,11,2.729,0.122,261.591,31984.02,1000000,1000000,0,0,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,1,r5_q3_c8.json
+5,23,2,5,64MB,1MB,off,0,0,0.035,139.44,56281.92,500000,500000,0,0,2703,0,Sort/Seq Scan,quicksort,0,r5_q2_c5.json
+5,24,3,2,1MB,1MB,on,10,4.656,0.114,295.137,43706.02,1000000,1000000,4819,4819,8109,0,Hash Join/Seq Scan/Hash/Seq Scan,,16,r5_q3_c2.json
+5,25,1,6,64MB,1MB,on,2,0.097,0.059,43.705,21419.03,165539,164387,0,0,2852,0,Sort/Bitmap Heap Scan/Bitmap Index Scan,quicksort,0,r5_q1_c6.json
+5,26,4,7,64MB,4GB,off,0,0,0.048,65.625,10697.42,49442,50000,0,0,2703,0,Aggregate/Seq Scan,,1,r5_q4_c7.json
+5,27,1,1,1MB,1MB,off,0,0,0.049,40.558,27082.03,165539,164387,1049,1058,2852,0,Sort/Bitmap Heap Scan/Bitmap Index Scan,external merge,0,r5_q1_c1.json
+5,28,4,8,64MB,4GB,on,6,2.377,0.04,67.167,10697.42,49442,50000,0,0,2703,0,Aggregate/Seq Scan,,1,r5_q4_c8.json
+5,29,4,4,1MB,4GB,on,10,4.699,0.041,101.054,40228.67,49442,50000,1048,2162,2703,0,Aggregate/Seq Scan,,5,r5_q4_c4.json
+5,30,1,3,1MB,4GB,off,0,0,0.05,44.34,14308.94,165539,164387,0,0,164536,0,Index Scan,,0,r5_q1_c3.json
+5,31,2,1,1MB,1MB,off,0,0,0.037,129.755,73375.92,500000,500000,3185,3213,2703,0,Sort/Seq Scan,external merge,0,r5_q2_c1.json
+5,32,2,8,64MB,4GB,on,0,0,0.037,150.252,56281.92,500000,500000,0,0,2703,0,Sort/Seq Scan,quicksort,0,r5_q2_c8.json
