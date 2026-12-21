@@ -5,6 +5,8 @@
 
 [Отчёт в PDF](docs/report.pdf) · [Скачать Word](https://github.com/ilyabb01/postgresql-planner/raw/refs/heads/main/docs/report.docx) · [Видеодемонстрация, 4 мин 13 с](https://github.com/ilyabb01/postgresql-planner/raw/refs/heads/main/docs/demo.mp4) · [Скачать весь проект](https://github.com/ilyabb01/postgresql-planner/archive/refs/heads/main.zip)
 
+[Паспорт применения ИИ в PDF](docs/ai-passport.pdf) · [Скачать паспорт в Word](https://github.com/ilyabb01/postgresql-planner/raw/refs/heads/main/docs/ai-passport.docx)
+
 ## Как посмотреть эксперимент
 
 Скачайте архив проекта, распакуйте его и откройте **START.html** в браузере. Внутри уже есть планы PostgreSQL для всех трёх серий. Подключение к базе для просмотра не требуется.
